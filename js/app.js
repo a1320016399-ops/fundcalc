@@ -296,9 +296,17 @@ for (const category of RISK_CATEGORIES) createCard(category);
 renderAllCards();
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch((error) => {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js");
+      await navigator.serviceWorker.ready;
+      // 页面加载中 Service Worker 恰好激活时，activate 里的 claim 可能还没覆盖到当前页面，
+      // 这里在页面稳定后再请求一次接管，保证当前页面也能离线。
+      if (!navigator.serviceWorker.controller && registration.active) {
+        registration.active.postMessage({ type: "CLAIM_CLIENTS" });
+      }
+    } catch (error) {
       console.warn("Service Worker 注册失败，离线功能不可用：", error);
-    });
+    }
   });
 }

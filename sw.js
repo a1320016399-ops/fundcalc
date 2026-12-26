@@ -1,4 +1,4 @@
-const CACHE_NAME = "fundcalc-v1";
+const CACHE_NAME = "fundcalc-v2";
 
 const APP_SHELL = [
   "./",
@@ -29,6 +29,12 @@ self.addEventListener("activate", (event) => {
       )
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "CLAIM_CLIENTS") {
+    event.waitUntil(self.clients.claim());
+  }
 });
 
 self.addEventListener("fetch", (event) => {
