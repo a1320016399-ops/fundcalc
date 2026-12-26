@@ -1,0 +1,451 @@
+:root {
+  color-scheme: light dark;
+  --bg: #FFFBFE;
+  --surface: #FFFFFF;
+  --on-surface: #1C1B1F;
+  --on-surface-variant: #49454F;
+  --appbar: #00796B;
+  --on-appbar: #FFFFFF;
+  --primary: #00796B;
+  --primary-container: #B2DFDB;
+  --on-primary-container: #00332E;
+  --highlight: #00695C;
+  --adjust-color: #A15C00;
+  --field-border: rgba(73, 69, 79, 0.55);
+  --field-focus: #00796B;
+  --field-label: #5A5660;
+  --divider: #E4E1E8;
+  --button-bg: #00796B;
+  --button-on: #FFFFFF;
+  --button-disabled-bg: #E4E2E6;
+  --button-disabled-on: #99969E;
+  --sign-toggle: #00695C;
+  --budget-border: rgba(0, 51, 46, 0.45);
+  --budget-focus: #00332E;
+  --budget-label: rgba(0, 51, 46, 0.78);
+  --modal-bg: #FFFFFF;
+  --backdrop: rgba(0, 0, 0, 0.42);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1C1B1F;
+    --surface: #2A282D;
+    --on-surface: #E6E1E5;
+    --on-surface-variant: #CAC4D0;
+    --appbar: #004D40;
+    --on-appbar: #FFFFFF;
+    --primary: #80CBC4;
+    --primary-container: #00564E;
+    --on-primary-container: #D7F3EE;
+    --highlight: #80CBC4;
+    --adjust-color: #FFCA28;
+    --field-border: rgba(202, 196, 208, 0.5);
+    --field-focus: #80CBC4;
+    --field-label: #CAC4D0;
+    --divider: #3E3B42;
+    --button-bg: #80CBC4;
+    --button-on: #00332E;
+    --button-disabled-bg: #3A383E;
+    --button-disabled-on: #8D8A92;
+    --sign-toggle: #80CBC4;
+    --budget-border: rgba(215, 243, 238, 0.45);
+    --budget-focus: #D7F3EE;
+    --budget-label: rgba(215, 243, 238, 0.78);
+    --modal-bg: #2E2C31;
+    --backdrop: rgba(0, 0, 0, 0.6);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--on-surface);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: calc(56px + env(safe-area-inset-top));
+  padding: calc(env(safe-area-inset-top) + 4px) calc(8px + env(safe-area-inset-right)) 4px calc(16px + env(safe-area-inset-left));
+  background: var(--appbar);
+  color: var(--on-appbar);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.icon-button:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.content {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.budget-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.budget-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.budget-card .field {
+  border-color: var(--budget-border);
+}
+
+.budget-card .field:focus-within {
+  border-color: var(--budget-focus);
+  box-shadow: 0 0 0 1px var(--budget-focus);
+}
+
+.budget-card .field-label {
+  color: var(--budget-label);
+}
+
+.budget-card .input {
+  color: var(--on-primary-container);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px 12px 6px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: transparent;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.field:focus-within {
+  border-color: var(--field-focus);
+  box-shadow: 0 0 0 1px var(--field-focus);
+}
+
+.field-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--field-label);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--on-surface);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field-control {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sign-toggle {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -6px -8px -6px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sign-toggle);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sign-toggle:active {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.risk-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.risk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.risk-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.risk-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.risk-meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.base-block {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 2px;
+}
+
+.base-block .field-label {
+  color: var(--on-surface-variant);
+}
+
+.base-value {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.fluct-field {
+  flex: 1.2;
+}
+
+.invest-field {
+  flex: 1;
+}
+
+.adjust-hint {
+  margin: -4px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--adjust-color);
+}
+
+.divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--divider);
+}
+
+.results {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.result {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.result-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--on-surface-variant);
+}
+
+.result-value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.result-value.is-positive {
+  color: var(--highlight);
+}
+
+.primary-button {
+  flex: none;
+  height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--button-bg);
+  color: var(--button-on);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.primary-button:disabled {
+  background: var(--button-disabled-bg);
+  color: var(--button-disabled-on);
+  cursor: default;
+}
+
+.primary-button:not(:disabled):active {
+  filter: brightness(0.92);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--backdrop);
+}
+
+.modal {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--modal-bg);
+  color: var(--on-surface);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+}
+
+.modal-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.modal-message {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  word-break: break-word;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.text-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.text-button:active {
+  background: rgba(128, 128, 128, 0.14);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.noscript {
+  margin: 24px;
+  text-align: center;
+}

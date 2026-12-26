@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>基金计算</title>
+  <meta name="description" content="按周投资额度与市场波动，计算三类风险基金的应投金额。">
+  <meta name="theme-color" content="#00796B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="基金计算">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/icon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>基金计算</h1>
+    <button id="reset-button" class="icon-button" type="button" aria-label="重置本周" title="重置本周">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="content">
+    <section class="card budget-card" aria-labelledby="budget-title">
+      <h2 class="budget-title" id="budget-title">本周投资额度</h2>
+      <label class="field budget-field">
+        <span class="field-label">总额（元）</span>
+        <input id="budget-input" class="input" type="text" inputmode="decimal"
+          autocomplete="off" autocorrect="off" spellcheck="false">
+      </label>
+    </section>
+
+    <div id="risk-cards" class="risk-cards"></div>
+  </main>
+
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <h2 id="confirm-title" class="modal-title"></h2>
+      <p id="confirm-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="text-button" type="button">取消</button>
+        <button id="confirm-confirm" class="text-button" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">此应用需要启用 JavaScript 才能使用。</p></noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
